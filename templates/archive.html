@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Samrat Blog | Archive{% endblock %}
+{% block content %}
+
+  <main id="content" class="container">
+    <header class="archive-header">
+      <h1>All posts</h1>
+    </header>
+
+    <div class="grid grid-3">
+      <!-- Repeatable card items -->
+      {% for post in allPosts %}
+        
+      <article class="card">
+        <!-- <a class="card-media" href="post.html"><img src="assets/cover4.jpg" alt="" width="800" height="600" loading="lazy"></a> -->
+        <div class="card-body">
+          <div class="eyebrow">Frontend · {{post.date_created}}</div>
+          <h3 class="card-title"><a href="/post/{{post.sno}}">{{post.title}}</a></h3>
+          <p class="card-excerpt">{{post.desc}}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+
+  </main>
+  {% endblock %}

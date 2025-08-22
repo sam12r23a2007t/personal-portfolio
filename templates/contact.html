@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+  <main id="content" class="container">
+    <section class="contact">
+      <h1>Let’s talk</h1>
+      <p class="muted">I read every message. Expect a reply within a few days.</p>
+      <form class="stack" action="/contact" method="post">
+        <label for="c-name">Name</label>
+        <input id="c-name" name="name" required />
+
+        <label for="c-email">Email</label>
+        <input id="c-email" type="email" name="email" required />
+
+        <label for="c-message">Message</label>
+        <textarea id="c-message" name="message" rows="6" required></textarea>
+
+        <button class="btn" type="submit">Send message</button>
+      </form>
+    </section>
+  </main>
+  {%endblock%}

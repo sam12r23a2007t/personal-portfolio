@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Samrat Blog{% endblock %}
+{% block content %}
+
+<article class="post">
+    <div class="totpost">
+  
+      <header class="post-header">
+        <h1>{{post.title}}</h1>
+        <p class="post-meta">By <a href="#">Samrat</a> · {{post.date_created}}</p>
+      </header>
+      
+      <div class="post-content">
+        <p>
+          {{post.desc}}
+        </p>
+      </div>
+    </div>
+  
+  <section class="comments">
+      <div class="postobj">
+      <h2>Comments</h2>
+      
+      <!-- Comment form -->
+      <form action="/comment/{{post.sno}}" method="post" class="comment-form">
+        <label for="name">Name</label>
+        <input id="name" name="name" placeholder="Enter your name" required />
+        
+        <label for="comment">Comment</label>
+        <textarea id="comment" name="comment" rows="5" placeholder="Write your comment..." required></textarea>
+        
+        <button class="btn" type="submit">Submit</button>
+      </form>
+    </div>
+      
+      <!-- Displayed comments -->
+       <div class="postobj">
+
+         <div class="comment-list">
+          {% for comment in allComment %}
+            
+          <div class="comment-card">
+            <p><strong>{{comment.name}}</strong> · <small>{{comment.date_created}}</small></p>
+            <p>{{comment.message}}</p>
+           </div>
+          {% endfor %}
+          </div>
+        </div>
+    </section>
+  </article>
+
+
+{% endblock %}

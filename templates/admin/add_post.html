@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Post</title>
+  <style>
+    body { font-family:Arial,sans-serif; background:#f5f7fa; padding:2rem; }
+    .form-box { background:#fff; padding:2rem; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1); max-width:600px; margin:auto; }
+    input, textarea, button { width:100%; padding:10px; margin:10px 0; border:1px solid #ddd; border-radius:6px; }
+    button { background:#2a3bb7; color:white; border:none; cursor:pointer; }
+    button:hover { background:#1d2d8f; }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h2>Add New Post</h2>
+    <form method="POST">
+      <input type="text" name="title" placeholder="Title" required />
+      <textarea name="content" rows="8" placeholder="Content" required></textarea>
+      <button type="submit">Save</button>
+    </form>
+  </div>
+</body>
+</html>
